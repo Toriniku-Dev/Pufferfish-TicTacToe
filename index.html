@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="icon" href="img/icon.png">
+    <script src="index.js" defer></script>
+</head>
+<body>
+
+    <video id="bgVid" autoplay muted loop playsinline>
+        <source src="videos/bgVid.mp4" type="video/mp4">
+    </video>
+
+    <div id="screenAllowMusic">
+        <div id="allowMusicDiv">
+            <h1>Allow Background Music?</h1>
+            <div>
+                <p id="yes" onclick="allowBgMusic()">YES</p>
+                <p id="no" onclick="dontAllowBgMusic()">NO</p>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div id="screenSelect">
+        <div id="mainGrid">
+
+            <div id="leftSide">
+                <div class="chooseInfoDiv">
+                    <div id="switchChooserButton1" onclick="switchChooser('left')"><p>CHOOSE</p></div>
+                    <p id="whoIsChoosing1">Is choosing...</p>
+                </div>
+
+                <div class="div">
+                    <input id="inputField1" placeholder="NAME" type="text">
+                    <div id="inputFeedback1"><p></p></div>
+                </div>
+                
+                <div class="readyButtonDiv">
+                    <p id="chooseFeedback1"></p>
+                    <div id="readyButton1" onclick="player1Ready()"><p>READY</p></div>
+                </div>
+            </div>
+
+
+            <div id="animalChooseGrid">
+            </div>
+
+
+            <div id="rightSide">
+                <div class="chooseInfoDiv">
+                    <div id="switchChooserButton2" onclick="switchChooser('right')"><p>CHOOSE</p></div>
+                    <p id="whoIsChoosing2">Is choosing...</p>
+                </div>
+                
+                <div class="div">
+                    <input id="inputField2" placeholder="NAME" type="text">
+                    <div id="inputFeedback2"><p></p></div>
+                </div>
+                
+                <div class="readyButtonDiv">
+                    <p id="chooseFeedback2"></p>
+                    <div id="readyButton2" onclick="player2Ready()"><p>READY</p></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div id="screenGame">
+
+        <div id="board"></div>
+        
+        <div id="player1Container">
+
+            <div class="playerContainer2">
+                <div class="imgContainer">
+                    <img id="image1" src="img/puffer1.png">
+                </div>
+
+                <svg id="player1Name" viewBox="0 0 300 100">
+                    <defs>
+                        <path id="textCurve" d="M 20,20 Q 150,120 280,20"/>
+                    </defs>
+
+                    <text>
+                        <textPath id="name1" href="#textCurve" text-anchor="middle" startOffset="50%">CHICKEN</textPath>
+                    </text>
+                </svg>
+            </div>
+
+            
+            <img id="arrowImg1" src="img/arrow1.png">
+            
+        </div>
+
+        <div id="player2Container">
+           
+            <img id="arrowImg2" src="img/arrow2.png">
+            
+
+            <div class="playerContainer2">
+                 <div class="imgContainer">
+                <img id="image2" src="img/puffer5.png">
+            </div>
+
+            <svg id="player2Name" viewBox="0 0 300 100">
+                <defs>
+                    <path id="textCurve" d="M 20,20 Q 150,120 280,20"/>
+                </defs>
+
+                <text>
+                    <textPath id="name2" href="#textCurve" text-anchor="middle" startOffset="50%">CHICKEN</textPath>
+                </text>
+            </svg>
+            </div>      
+        </div>
+
+    </div>
+
+
+
+    <div id="screenGameOver">
+        <p id="whoWonMessage">NO ONE MANAGED TO WIN...</p>
+
+        <div id="scoreMainDiv">
+            <h2>SCORE: </h2>
+            <div id="scoresFlex">
+                <div class="scoreDiv1">
+                    <p id="score1">0</p>
+                </div>
+                <div class="scoreDiv2">
+                    <p id="score2">0</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="replayButton" onclick="startGame()">
+            <p>PLAY NEW MATCH</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
